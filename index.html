@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>勇者試煉｜華語 B1 閱讀 RPG</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="questions.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <nav aria-label="冒險導航" style="padding:.55rem max(1rem,env(safe-area-inset-left)) 0">
+    <a id="adventure-return" href="../大冒險地圖/index.html" style="display:inline-block;padding:.45rem .75rem;border:1px solid #ac844f;border-radius:.55rem;background:#242c2c;color:#ffe2a8;font:600 1rem system-ui;text-decoration:none">← 回到大地圖</a>
+  </nav>
+  <script>
+    if (window.parent !== window) {
+      document.getElementById('adventure-return').addEventListener('click', event => {
+        event.preventDefault();
+        window.parent.postMessage('adventure:return', '*');
+      });
+      window.addEventListener('adventure-complete', () => {
+        window.parent.postMessage('adventure:complete', '*');
+      });
+    }
+  </script>
+  <main class="shell">
+    <header class="topbar">
+      <span class="brand"><span aria-hidden="true">✦</span> 華語星際學院</span>
+      <span class="level">華語 B1 · 閱讀練習</span>
+    </header>
+    <nav id="route" class="route" aria-label="試煉關卡"></nav>
+    <div class="layout">
+      <section id="arena" class="arena" aria-label="戰鬥場景">
+        <div class="arena-head">
+          <div><p class="eyebrow" id="sector"></p><h2 id="place"></h2></div>
+          <span class="round" id="round"></span>
+        </div>
+        <div id="fighters" class="fighters">
+          <img class="diver" src="assets/characters/diver.png" alt="">
+          <span class="versus" aria-hidden="true">VS</span>
+          <img class="enemy" id="enemy" alt="">
+        </div>
+        <div class="arena-floor">
+          <div class="gauges">
+            <div><div class="gauge-label"><span>潛水員</span><strong id="heroHp"></strong></div><meter id="heroMeter" value="100" min="0" max="100" aria-label="潛水員生命值"></meter></div>
+            <div id="enemyGauge"><div class="gauge-label"><span id="enemyName"></span><strong id="enemyHp"></strong></div><meter id="enemyMeter" value="0" min="0" max="100" aria-label="怪物生命值"></meter></div>
+          </div>
+          <div class="wallet">
+            <span><b aria-hidden="true">●</b> <strong id="coins">0</strong> 金幣</span>
+            <span>攻擊 <strong id="power"></strong></span>
+            <span>復活符 <strong id="charms">0</strong></span>
+          </div>
+        </div>
+      </section>
+      <section id="panel" class="panel" aria-label="遊戲操作"></section>
+    </div>
+    <footer>閱讀題庫取自《華測會不會閱讀第2回_B1逐題詳解中越詞彙》・答案依題庫建議答案</footer>
+  </main>
+</body>
+</html>
